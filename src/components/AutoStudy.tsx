@@ -28,10 +28,7 @@ export function AutoStudy({ item }: { item: Item }) {
     completed = useRef(false);
   const digest = summarize(item),
     question = questions[index];
-  if (!question)
-    return (
-      <ExamResponse item={item} />
-    );
+  if (!question) return <ExamResponse item={item} />;
   const choose = (answer: string) => {
     if (locked.current || completed.current) return;
     locked.current = true;
