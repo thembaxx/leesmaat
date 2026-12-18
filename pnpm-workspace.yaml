@@ -18,3 +18,9 @@ overrides:
   # open advisories fixed in 8.0.2+. tar 8 keeps the extract/list API surface
   # firebase-tools and node-gyp use. Verified with firebase --version.
   tar: ^8.1.8
+  # firebase-tools' glob 10 / minimatch 9 chain carries GHSA-3g3m-2fjr-6pw4,
+  # GHSA-c6wh-w8c3-cv3g, GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4; the
+  # patched releases live in glob 14 / minimatch 11, which the promise API
+  # consumers already use elsewhere in this tree. Verified with firebase --version.
+  glob@10: ^14.0.9
+  minimatch@9: ^11.0.13
